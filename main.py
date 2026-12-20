@@ -17,19 +17,15 @@ SEARCH_QUERIES: list[str] = [
     "iphone 6s",
     "iphone 6",
     "iphone se",
-    "iphone 5s",
-    "iphone 5",
-    "iphone 4s",
-    "iphone 4",
 ]
 MIN_PRICE: float = 1.0
 MAX_PRICE: float = 450.0
 DB_FILE: str = "seen_listings.json"
 
-# Only iPhones with a 3.5mm headphone jack:
-# iPhone (2G/1st gen), 3G, 3GS, 4, 4s, 5, 5c, 5s, 6, 6 Plus, 6s, 6s Plus, SE (1st gen / 2016)
+# Only iPhone 6 and up with a 3.5mm headphone jack:
+# iPhone 6, 6 Plus, 6s, 6s Plus, and SE (1st gen / 2016)
 HEADPHONE_JACK_IPHONE_RE = re.compile(
-    r"\biphone\s*(?:2g|3gs?|4s?|5[cs]?|6s?(?:\s*plus|\s*\+)?|se(?:\s*(?:1|1st|2016))?)\b",
+    r"\biphone\s*(?:6\s*s?(?:\s*plus|\s*\+)?|se(?:\s*(?:1|1st|2016))?)\b",
     re.IGNORECASE,
 )
 
